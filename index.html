@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RidgeTrek Adventures</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Extra style just for pause icon */
+    #pause-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 80px;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none; /* so clicks pass through */
+      z-index: 10;
+    }
+    #pause-icon.show {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Services <span class="dropdown-icon">▼</span></a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Pages <span class="dropdown-icon">▼</span></a></li>
+      </ul>
+    </nav>
+    <div class="logo">
+      <img src="images/mountain-range-logo-icon-31719416-removebg-preview.png" alt="Mountain Icon" class="logo-icon">
+        RIDGETREK
+    </div>
+    <div class="social-icons">
+        <a href="#"><img src="images/facebook.png" ></a>
+        <a href="#"><img src="images/instagram.png" ></a>
+        <a href="#"><img src="images/twitter.png" ></a>
+        <a href="#"><img src="images/youtube.png" ></a>
+    </div>
+    <a href="#" class="btn-join">Join Now</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="tag">Hiking & Adventure</p>
+      <h1>Exploring Nature’s Beauty, One Hike at a Time.</h1>
+      <p>Discover Wonders with Every Step</p>
+      <div class="buttons">
+        <a href="#" class="btn-primary">Discover More</a>
+        <a href="#" class="btn-secondary">Explore Destinations</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Are -->
+  <section class="about">
+        <img src="images/actual.png" class="about-icon">
+      <div class="about-right">
+        <div class="about-content">
+          <h5>WHO WE ARE</h5>
+          <h2>We Are the Bridge to Your Ridge Trek Dreams.</h2>
+          <p>
+            Trekking is an extended journey on foot through a challenging 
+            or remote landscape, such as mountains, forests, or jungles,
+            often for pleasure, sport, or exploration.
+          </p>
+        </div>
+        <div class="stats">
+          <div><h3>87K+</h3><p>MEMBER ACTIVE</p></div>
+          <div><h3>415+</h3><p>EXPERT TEAM</p></div>
+          <div><h3>4.8</h3><p>CLIENT RATINGS</p></div>
+        </div>  
+      </div>
+  </section>
+
+  <!-- Sponsors -->
+  <section class="sponsors">
+    <img src="images/logo2-removebg-preview.png" class="sponsor-logo">
+    <img src="images/logo3-removebg-preview.png" class="sponsor-logo">
+    <img src="images/logo4-removebg-preview.png" class="sponsor-logo">
+    <img src="images/logo5-removebg-preview.png" class="sponsor-logo">
+    <img src="images/logo6-removebg-preview.png" class="sponsor-logo">
+    <img src="images/logo7-removebg-preview.png" class="sponsor-logo">
+  </section>
+
+  <!-- Video Section -->
+  <section class="video-section" style="position: relative;">
+    <video id="bg-video" class="bg-video" muted>
+      <source src="images/video-trekking.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay">
+      <button id="play-btn" class="play-btn">▶</button>
+      <h2>Embrace the challenge, find your strength.</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <a href="#" class="btn-primary">Discover More</a>
+    </div>
+
+    <!-- Pause icon -->
+    <div id="pause-icon">❚❚</div>
+  </section>
+
+  <script>
+    const playBtn = document.getElementById('play-btn');
+    const video = document.getElementById('bg-video');
+    const overlay = document.getElementById('overlay');
+    const pauseIcon = document.getElementById('pause-icon');
+
+    // Start video and hide overlay on play button click
+    playBtn.addEventListener('click', () => {
+      video.style.display = 'block';
+      video.play();
+      overlay.style.opacity = 0;
+      setTimeout(() => overlay.style.display = 'none', 500);
+    });
+
+    // Toggle play/pause when clicking directly on the video
+    video.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+        pauseIcon.classList.remove('show');
+      } else {
+        video.pause();
+        // show pause icon when paused
+        pauseIcon.classList.add('show');
+        // hide after 1 second
+        setTimeout(() => pauseIcon.classList.remove('show'), 1000);
+      }
+    });
+  </script>
+
+  <!-- Explore Section -->
+  <section class="explore">
+    <h2>Explore your adventure</h2>
+    <div class="explore-grid">
+      <div class="card">
+        <img src="images/bromo.jpg" >
+        <p>INDONESSIA</p>
+        <h3>Mount Bromo Family Hiking</h3>
+      </div>
+      <div class="card">
+        <img src="images/rinjani.jpg" >
+        <p>INDONESSIA</p>
+        <h3>Mount Rinjani, Lombok Island</h3>
+      </div>
+      <div class="card">
+        <img src="images/merapi.jpg" >
+        <p>INDONESSIA</p>
+        <h3>Mount Merapi, Central Java</h3>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
