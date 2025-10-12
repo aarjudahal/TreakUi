@@ -10,6 +10,7 @@ body {
   line-height: 1.6;
   color: #333;
   font-family: 'Times New Roman', Times, serif;
+  text-decoration: none;
 }
 
 /* Navbar */
@@ -147,6 +148,9 @@ li:hover .dropdown-icon {
   padding: 50px 20px 30px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.2); /* thin line */
 }
+a{
+  text-decoration: none;
+}
 
 
 /* Right: stacked rows */
@@ -277,12 +281,13 @@ li:hover .dropdown-icon {
   padding: 80px 10%;
  
 }
+
 .explore h2{
   box-shadow: 0 8px 10px rgba(0,0,0.1,0.1);
   border-radius: 5px;
   padding: 10px 10px; /* top-bottom, left-right */
   margin-left: 0px;
-  
+  text-decoration: none; 
   
 }
 .explore-grid {
